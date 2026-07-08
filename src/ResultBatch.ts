@@ -1,5 +1,5 @@
 import { Result } from './index.js';
-import type { AnyError } from './types.js';
+import { ArrayError, type AnyError } from './types.js';
 
 /**
  * A collection of multiple results, capturing both successful and failures.
@@ -112,8 +112,7 @@ export class ResultBatch<T> {
    */
   fold(): Result<T[]> {
     if (this.hasErrors()) {
-      const combinedMessage = this.errors.map(e => e.message).join('; ');
-      return Result.err(combinedMessage);
+      return Result.err(new ArrayError(this.errors));
     }
     return Result.ok([...this.oks]);
   }
