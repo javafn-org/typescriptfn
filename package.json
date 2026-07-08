@@ -1,0 +1,21 @@
+{
+  "name": "tsfn",
+  "version": "1.0.0",
+  "description": "Result class for typescript, ported from javafn.",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [ "dist" ],
+  "scripts": {
+    "build": "tsc",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "license": "BSD-3-Clause",
+  "author": "",
+  "keywords": []
+}
