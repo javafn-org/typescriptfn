@@ -11,21 +11,49 @@ export class ResultBatch<T> {
   ) {}
 
   /**
-   * Construct a ResultBatch from the supplied results.
+   * Construct a ResultBatch from the supplied results as varargs.
    */
   static of<T>(...results: Result<T>[]): ResultBatch<T> {
+    return ResultBatch.from(results);
+  }
+
+  /**
+   * Construct a ResultBatch from an array of results.
+   */
+  static from<T>(results: Result<T>[]): ResultBatch<T> {
     const oks: T[] = [];
     const errors: AnyError[] = [];
 
     for (const res of results) {
       if (res.inner.type === 'ok') {
-          oks.push(res.inner.value);
+        oks.push(res.inner.value);
       } else {
         errors.push(res.inner.error);
       }
     }
 
     return new ResultBatch(oks, errors);
+  }
+
+  static add<T>(batch: ResultBatch<T>, result: Result<T>): ResultBatch<T> {
+    const oks = [...batch.oks];
+    const errors = [...batch.errors];
+
+    if (result.inner.type === 'ok') {
+      oks.push(result.inner.value);
+    } else {
+      errors.push(result.inner.error);
+    }
+
+    return new ResultBatch(oks, errors);
+  }
+
+  static empty<T>(): ResultBatch<T> {
+    return new ResultBatch([], []);
+  }
+
+  static toBatch<T>() : [(a:ResultBatch<T>, next: Result<T>) => ResultBatch<T>, ResultBatch<T>] {
+    return [ResultBatch.add, ResultBatch.empty()];
   }
 
   /**
